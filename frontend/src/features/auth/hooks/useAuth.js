@@ -12,7 +12,7 @@ export const useAuth = () => {
 
         try {
             const data = await login({ email, password });
-            setUser(data);
+            setUser(data.user);
             return true;
         } catch (error) {
             console.error("Login error:", error);
@@ -26,9 +26,10 @@ export const useAuth = () => {
         setLoading(true)
         try {
             const data = await register({ username, email, password })
-            setUser(data)
+            setUser(data.user)
         } catch (error) {
             console.error("Register error:", error)
+            throw error;
         } finally {
             setLoading(false)
         }
@@ -38,19 +39,24 @@ export const useAuth = () => {
         setLoading(true)
         try {
             await logout()
-            setUser(null)
         } catch (error) {
             console.error("Logout error:", error)
         } finally {
+            setUser(null)
             setLoading(false)
         }
     }
 
     useEffect(() => {
         const getAndSetUser = async () => {
-            const data = await getMe();
-            setUser(data.user);
-            setLoading(false);
+            try {
+                const data = await getMe();
+                setUser(data.user);
+            } catch (error) {
+                console.log("No active session found.");
+            } finally {
+                setLoading(false);
+            }
         }
         getAndSetUser();
     }, [])

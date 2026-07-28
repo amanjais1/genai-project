@@ -1,4 +1,5 @@
 import React from 'react'
+import "../auth.form.scss"
 import { useNavigate, Link } from "react-router"
 import { useAuth } from "../hooks/useAuth";
 
@@ -13,8 +14,12 @@ const Register = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await handleRegister({ username, email, password });
-        navigate("/")
+        try {
+            await handleRegister({ username, email, password });
+            navigate("/");
+        } catch (error) {
+            alert(error.response?.data?.message || "Registration failed. Username or email may already be in use.");
+        }
     }
     if (loading) {
         return <main><h1>Loading...</h1></main>
@@ -23,7 +28,7 @@ const Register = () => {
     return (
         <main>
             <div className="form-container">
-                <h1>Register</h1>
+                <h1>REGISTER</h1>
 
                 <form onSubmit={handleSubmit}>
                     <div className="input-group">

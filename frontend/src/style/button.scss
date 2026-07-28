@@ -1,23 +1,58 @@
 .button {
-    border: none;
-    outline: none;
-    padding-inline: 1rem;
-    padding-block: 0.5rem;
-    border-radius: 4px;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  outline: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
 
-    transition: all 0.3s ease-in-out;
+  &.primary-button {
+    background-color: var(--color-accent-teal);
+    color: #ffffff;
 
-    &.primary-button {
-        background-color: #9374e9;
-        color: #fff;
+    &:hover:not(:disabled) {
+      background-color: var(--color-accent-pink-hover);
+      box-shadow: 0 0 12px rgba(194, 37, 92, 0.35);
+      transform: translateY(-1px);
     }
 
-    &:active {
-        transform: scale(1.02);
+    &:active:not(:disabled) {
+      transform: translateY(1px);
     }
+  }
 
-    &:hover {
-        transform: scale(1.05);
+  &.secondary-button {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+
+    &:hover:not(:disabled) {
+      background-color: var(--bg-card);
+      border-color: var(--color-accent-teal);
+      color: var(--color-accent-teal);
     }
+  }
+
+  &.accent-button {
+    background-color: var(--color-accent-teal);
+    color: #0d0f14;
+
+    &:hover:not(:disabled) {
+      background-opacity: 0.9;
+      box-shadow: 0 0 12px rgba(0, 175, 185, 0.4);
+      transform: translateY(-1px);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }

@@ -11,7 +11,7 @@ authRouter.post("/register", authcontroller.registerUserController)
 
 authRouter.post("/login", authcontroller.loginUserController)
 
-authRouter.get("/logout", authcontroller.logoutUserController)
+authRouter.post("/logout", authcontroller.logoutUserController)
 
 authRouter.get("/get-me", authMiddleware.authUser, authcontroller.getMeController)
 

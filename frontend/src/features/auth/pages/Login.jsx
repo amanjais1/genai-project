@@ -26,7 +26,7 @@ const Login = () => {
     return (
         <main>
             <div className="form-container">
-                <h1>Login</h1>
+                <h1>LOGIN</h1>
 
                 <form onSubmit={handleSubmit}>
                     <div className="input-group">
