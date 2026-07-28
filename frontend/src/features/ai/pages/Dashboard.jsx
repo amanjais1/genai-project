@@ -131,7 +131,9 @@ function Dashboard() {
       setJobDescription("");
       setSelfDescription("");
     } catch (err) {
-      setError("Failed to generate report. Please verify inputs or API keys.");
+      console.error("Error generating report:", err);
+      const backendMessage = err.response?.data?.message;
+      setError(backendMessage ? `Failed to generate report: ${backendMessage}` : "Failed to generate report. Please verify inputs or API keys.");
     } finally {
       setLoading(false);
     }
